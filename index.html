@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21일 담대한 영어 말하기</title>
+<meta name="claude:search" content="한국어 사용자를 위한 21일 영어 말하기 연습 계획. 매일 영어 성경 한 구절을 소리 내어 읽고, 말하기 과제 하나를 하고, YouTube 검색 링크로 듣기와 따라 말하기를 연습한다. 완료한 날을 체크하면 진도가 표시된다. 3주 챌린지, 섀도잉, 영어 스피킹 플랜.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{ /* 한 줄 흐름: 머리말 → 매일 순서 → 3주 × 7일 카드 그리드 */
+--bg:#f3f5f9;--card:#ffffff;--ink:#16213a;--mute:#5b6680;--line:#d6dbe6;--acc:#b0730c;--accbg:#fbf1dc;
+--disp:"Gowun Batang","Nanum Myeongjo",serif;--body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1524;--card:#18203a;--ink:#e9edf7;--mute:#a3aec8;--line:#2c3757;--acc:#f0b54a;--accbg:#2b2413;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1524;--card:#18203a;--ink:#e9edf7;--mute:#a3aec8;--line:#2c3757;--acc:#f0b54a;--accbg:#2b2413;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;word-break:keep-all}
+main{max-width:1080px;margin:0 auto;padding:40px 20px 64px;display:flex;flex-direction:column;gap:40px}
+h1,h2{font-family:var(--disp);text-wrap:balance;margin:0;line-height:1.3}
+a{color:var(--acc)}a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.top{display:flex;flex-direction:column;gap:14px;max-width:44em}
+.top h1{font-size:clamp(30px,5vw,44px)}
+.top .lead{font-size:18px;color:var(--mute);margin:0}
+.motto{font-family:var(--disp);font-size:20px;border-left:3px solid var(--acc);padding:2px 0 2px 14px;margin:6px 0 0}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.bar{flex:1 1 220px;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.prog output{font-variant-numeric:tabular-nums;font-weight:700}
+.prog button{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--mute);border-radius:6px;padding:4px 10px;cursor:pointer}
+</style>
+<header class="top">
+<h1>21일 담대한 영어 말하기</h1>
+<p class="lead">하루 15분, 말씀 한 구절을 소리 내어 읽고 문장 하나를 내 입으로 말합니다. 3주 뒤에는 첫날 녹음과 비교해 봅니다.</p>
+<p class="motto">언어는 틀리고, 고쳐지면서 시작됩니다.</p>
+<div class="prog"><div class="bar" aria-hidden="true"><i id="fill"></i></div><output id="count">0 / 21일</output><button type="button" id="reset">기록 지우기</button></div>
+</header>
+<style>
+.how{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.how h2{font-size:22px;margin-bottom:10px}
+.how ol{margin:0;padding-left:1.3em;display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));column-gap:28px}
+.how b{font-weight:700}
+</style>
+<section class="how" aria-labelledby="how">
+<h2 id="how">매일 15분, 이 순서로</h2>
+<ol>
+<li><b>듣기 3분.</b> 말씀 듣기 링크에서 그날 구절을 두 번 듣습니다.</li>
+<li><b>따라 말하기 5분.</b> 구절을 보며 세 번, 보지 않고 한 번 말합니다.</li>
+<li><b>오늘의 말하기 5분.</b> 빈칸을 내 이야기로 채워 소리 내어 말합니다.</li>
+<li><b>녹음 2분.</b> 휴대폰으로 녹음해 듣고, 어색한 곳 한 군데만 고칩니다.</li>
+</ol>
+</section>
+<style>
+.week{display:flex;flex-direction:column;gap:16px}
+.wk{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.wkn{margin:0;color:var(--acc);font-weight:700;font-size:14px}
+.wk h2{font-size:26px}.wkd{margin:0;color:var(--mute);flex-basis:100%}
+.days{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.day{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.day.ok{border-color:var(--acc)}
+.dh{display:flex;justify-content:space-between;align-items:center}
+.dn{font-family:var(--disp);font-weight:700;font-size:18px}
+.done{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center;cursor:pointer}
+.done input{width:18px;height:18px;accent-color:var(--acc)}
+blockquote{margin:0}
+blockquote p{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.55}
+cite{display:block;margin-top:6px;font-style:normal;font-size:13px;font-weight:700;color:var(--acc)}
+.ko{margin:0;color:var(--mute);font-size:14.5px}
+.mis{background:var(--accbg);border-radius:8px;padding:10px 12px;margin-top:auto}
+.ml{margin:0;font-size:12.5px;font-weight:700;color:var(--acc)}
+.mt{margin:0;font-weight:500}.ms{margin:2px 0 0;font-family:Georgia,serif;font-size:16px}
+.lk{margin:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+</style>
+<section class="week" aria-labelledby="w1"><header class="wk"><p class="wkn">1주차</p><h2 id="w1">입을 열다</h2><p class="wkd">틀려도 소리 내어 말하는 습관을 만듭니다.</p></header><ol class="days" start="1">
+<li class="day" id="day-1"><div class="dh"><span class="dn">1일차</span><label class="done"><input type="checkbox" id="d1"> 완료</label></div>
+<blockquote lang="en"><p>Haven&#x27;t I commanded you? Be strong and courageous. Don&#x27;t be afraid. Don&#x27;t be dismayed, for Yahweh your God is with you wherever you go.</p><cite>Joshua 1:9</cite></blockquote>
+<p class="ko">강하고 담대하라. 두려워하지 말고 놀라지 말라. 어디로 가든지 하나님이 함께하신다.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">30초 자기소개를 소리 내어 말하기</p><p class="ms" lang="en">Hi, I&#x27;m ___. I work on ___.</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Joshua+1%3A9+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=self+introduction+English+speaking+practice">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Joshua+1%3A9&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-2"><div class="dh"><span class="dn">2일차</span><label class="done"><input type="checkbox" id="d2"> 완료</label></div>
+<blockquote lang="en"><p>For God didn&#x27;t give us a spirit of fear, but of power, love, and self-control.</p><cite>2 Timothy 1:7</cite></blockquote>
+<p class="ko">하나님이 주신 것은 두려워하는 마음이 아니라 능력과 사랑과 절제하는 마음이다.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">오늘 한 일을 세 문장으로 말하기</p><p class="ms" lang="en">Today I ___. Then I ___. Finally, I ___.</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=2+Timothy+1%3A7+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=talk+about+your+day+in+English+speaking+practice">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=2+Timothy+1%3A7&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-3"><div class="dh"><span class="dn">3일차</span><label class="done"><input type="checkbox" id="d3"> 완료</label></div>
+<blockquote lang="en"><p>Don&#x27;t you be afraid, for I am with you. Don&#x27;t be dismayed, for I am your God. I will strengthen you. Yes, I will help you. Yes, I will uphold you with the right hand of my righteousness.</p><cite>Isaiah 41:10</cite></blockquote>
+<p class="ko">두려워하지 말라, 내가 너와 함께한다. 내가 너를 굳세게 하고 도와주며 붙들어 주겠다.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">못 알아들었을 때 다시 묻기</p><p class="ms" lang="en">Sorry, could you say that again?</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Isaiah+41%3A10+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=asking+for+clarification+English+phrases">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Isaiah+41%3A10&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-4"><div class="dh"><span class="dn">4일차</span><label class="done"><input type="checkbox" id="d4"> 완료</label></div>
+<blockquote lang="en"><p>Yahweh is my light and my salvation. Whom shall I fear? Yahweh is the strength of my life. Of whom shall I be afraid?</p><cite>Psalm 27:1</cite></blockquote>
+<p class="ko">주님은 나의 빛, 나의 구원이시니 내가 누구를 두려워하랴.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">이유를 붙여 내 의견 말하기</p><p class="ms" lang="en">I think ___ because ___.</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Psalm+27%3A1+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=giving+opinions+in+English+speaking+practice">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Psalm+27%3A1&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-5"><div class="dh"><span class="dn">5일차</span><label class="done"><input type="checkbox" id="d5"> 완료</label></div>
+<blockquote lang="en"><p>Now therefore go, and I will be with your mouth, and teach you what you shall speak.</p><cite>Exodus 4:12</cite></blockquote>
+<p class="ko">이제 가라. 내가 네 입과 함께하며 네가 할 말을 가르쳐 주겠다.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">천천히 말해 달라고 부탁하기</p><p class="ms" lang="en">Could you speak a little more slowly, please?</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Exodus+4%3A12+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=polite+requests+in+English+conversation">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Exodus+4%3A12&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-6"><div class="dh"><span class="dn">6일차</span><label class="done"><input type="checkbox" id="d6"> 완료</label></div>
+<blockquote lang="en"><p>When I am afraid, I will put my trust in you.</p><cite>Psalm 56:3</cite></blockquote>
+<p class="ko">두려운 날에 나는 주님을 의지합니다.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">틀려도 멈추지 않고 1분 말하고 녹음하기</p><p class="ms" lang="en">Let me try to explain. It&#x27;s not perfect, but ___.</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Psalm+56%3A3+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=speak+English+for+one+minute+practice">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Psalm+56%3A3&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-7"><div class="dh"><span class="dn">7일차</span><label class="done"><input type="checkbox" id="d7"> 완료</label></div>
+<blockquote lang="en"><p>I can do all things through Christ, who strengthens me.</p><cite>Philippians 4:13</cite></blockquote>
+<p class="ko">나에게 힘 주시는 분 안에서 나는 모든 것을 할 수 있다.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">1주차 복습: 자기소개를 다시 녹음하고 1일차와 비교하기</p><p class="ms" lang="en">This week I learned to ___.</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Philippians+4%3A13+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=English+shadowing+practice+for+beginners">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Philippians+4%3A13&amp;version=WEB">본문 확인</a></p></li>
+</ol></section>
+<section class="week" aria-labelledby="w2"><header class="wk"><p class="wkn">2주차</p><h2 id="w2">꾸준히 걷다</h2><p class="wkd">회의와 업무에서 쓰는 문장을 입에 붙입니다.</p></header><ol class="days" start="8">
+<li class="day" id="day-8"><div class="dh"><span class="dn">8일차</span><label class="done"><input type="checkbox" id="d8"> 완료</label></div>
+<blockquote lang="en"><p>Trust in Yahweh with all your heart, and don&#x27;t lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight.</p><cite>Proverbs 3:5-6</cite></blockquote>
+<p class="ko">마음을 다해 주님을 신뢰하고 네 명철을 의지하지 말라. 그분이 네 길을 곧게 하신다.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">회의를 여는 문장 말하기</p><p class="ms" lang="en">Let&#x27;s get started. Today we&#x27;ll cover ___.</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Proverbs+3%3A5-6+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=English+for+meetings+opening+a+meeting+phrases">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Proverbs+3%3A5-6&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-9"><div class="dh"><span class="dn">9일차</span><label class="done"><input type="checkbox" id="d9"> 완료</label></div>
+<blockquote lang="en"><p>Yahweh is my shepherd: I shall lack nothing.</p><cite>Psalm 23:1</cite></blockquote>
+<p class="ko">주님은 나의 목자시니 내게 부족함이 없다.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">결과나 데이터를 한 문장으로 설명하기</p><p class="ms" lang="en">This result shows that ___.</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Psalm+23%3A1+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=describing+data+and+results+in+English">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Psalm+23%3A1&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-10"><div class="dh"><span class="dn">10일차</span><label class="done"><input type="checkbox" id="d10"> 완료</label></div>
+<blockquote lang="en"><p>but those who wait for Yahweh will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint.</p><cite>Isaiah 40:31</cite></blockquote>
+<p class="ko">주님을 기다리는 사람은 새 힘을 얻는다. 독수리처럼 날아오르고, 달려도 지치지 않는다.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">동의하면서 우려도 말하기</p><p class="ms" lang="en">I agree with you, but I have one concern.</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Isaiah+40%3A31+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=agreeing+and+disagreeing+politely+in+English">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Isaiah+40%3A31&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-11"><div class="dh"><span class="dn">11일차</span><label class="done"><input type="checkbox" id="d11"> 완료</label></div>
+<blockquote lang="en"><p>Let&#x27;s not be weary in doing good, for we will reap in due season, if we don&#x27;t give up.</p><cite>Galatians 6:9</cite></blockquote>
+<p class="ko">선한 일을 하다가 낙심하지 말자. 포기하지 않으면 때가 되어 거둔다.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">일정을 조율하는 문장 말하기</p><p class="ms" lang="en">Can we move the deadline to next Friday?</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Galatians+6%3A9+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=scheduling+and+deadlines+business+English">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Galatians+6%3A9&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-12"><div class="dh"><span class="dn">12일차</span><label class="done"><input type="checkbox" id="d12"> 완료</label></div>
+<blockquote lang="en"><p>But if any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him.</p><cite>James 1:5</cite></blockquote>
+<p class="ko">지혜가 부족하면 하나님께 구하라. 꾸짖지 않고 후하게 주신다.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">상대의 설명에 질문하기</p><p class="ms" lang="en">Could you explain how you got this result?</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=James+1%3A5+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=asking+questions+in+English+meetings">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=James+1%3A5&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-13"><div class="dh"><span class="dn">13일차</span><label class="done"><input type="checkbox" id="d13"> 완료</label></div>
+<blockquote lang="en"><p>Your word is a lamp to my feet, and a light for my path.</p><cite>Psalm 119:105</cite></blockquote>
+<p class="ko">주님의 말씀은 내 발의 등불, 내 길의 빛이다.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">들은 내용을 요약해서 말하기</p><p class="ms" lang="en">So, to summarize, ___.</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Psalm+119%3A105+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=summarizing+in+English+speaking+practice">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Psalm+119%3A105&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-14"><div class="dh"><span class="dn">14일차</span><label class="done"><input type="checkbox" id="d14"> 완료</label></div>
+<blockquote lang="en"><p>Ask, and it will be given you. Seek, and you will find. Knock, and it will be opened for you.</p><cite>Matthew 7:7</cite></blockquote>
+<p class="ko">구하라, 그러면 주실 것이다. 찾으라, 그러면 찾을 것이다. 두드리라, 그러면 열릴 것이다.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">2주차 복습: 내 업무를 2분 동안 설명하고 녹음하기</p><p class="ms" lang="en">My job is to ___. This week I focused on ___.</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Matthew+7%3A7+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=describe+your+job+in+English+speaking+practice">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Matthew+7%3A7&amp;version=WEB">본문 확인</a></p></li>
+</ol></section>
+<section class="week" aria-labelledby="w3"><header class="wk"><p class="wkn">3주차</p><h2 id="w3">사람에게 말하다</h2><p class="wkd">감사, 격려, 발표처럼 상대를 향한 말을 연습합니다.</p></header><ol class="days" start="15">
+<li class="day" id="day-15"><div class="dh"><span class="dn">15일차</span><label class="done"><input type="checkbox" id="d15"> 완료</label></div>
+<blockquote lang="en"><p>Let your speech always be with grace, seasoned with salt, that you may know how you ought to answer each one.</p><cite>Colossians 4:6</cite></blockquote>
+<p class="ko">너희 말을 항상 은혜롭게, 소금으로 맛을 내듯 하라.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">감사를 구체적으로 표현하기</p><p class="ms" lang="en">Thank you for your help. That was really useful.</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Colossians+4%3A6+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=expressing+thanks+in+English+at+work">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Colossians+4%3A6&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-16"><div class="dh"><span class="dn">16일차</span><label class="done"><input type="checkbox" id="d16"> 완료</label></div>
+<blockquote lang="en"><p>Pleasant words are a honeycomb, sweet to the soul, and health to the bones.</p><cite>Proverbs 16:24</cite></blockquote>
+<p class="ko">상냥한 말은 꿀송이 같아서 마음에 달고 몸에 약이 된다.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">동료를 격려하는 말 하기</p><p class="ms" lang="en">You did a great job on this.</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Proverbs+16%3A24+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=giving+compliments+in+English">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Proverbs+16%3A24&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-17"><div class="dh"><span class="dn">17일차</span><label class="done"><input type="checkbox" id="d17"> 완료</label></div>
+<blockquote lang="en"><p>Let no corrupt speech proceed out of your mouth, but only what is good for building others up as the need may be, that it may give grace to those who hear.</p><cite>Ephesians 4:29</cite></blockquote>
+<p class="ko">덕을 세우는 데 필요한 선한 말을 하여 듣는 사람에게 은혜를 끼치라.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">정중하게 개선점 말하기</p><p class="ms" lang="en">This part is good. One thing we could improve is ___.</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Ephesians+4%3A29+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=giving+feedback+politely+in+English">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Ephesians+4%3A29&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-18"><div class="dh"><span class="dn">18일차</span><label class="done"><input type="checkbox" id="d18"> 완료</label></div>
+<blockquote lang="en"><p>Even so, let your light shine before men, that they may see your good works and glorify your Father who is in heaven.</p><cite>Matthew 5:16</cite></blockquote>
+<p class="ko">너희 빛을 사람들 앞에 비추어 그들이 너희 착한 행실을 보게 하라.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">우리 팀이 하는 일을 1분 동안 소개하기</p><p class="ms" lang="en">Let me introduce what our team does.</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Matthew+5%3A16+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=how+to+give+a+short+presentation+in+English">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Matthew+5%3A16&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-19"><div class="dh"><span class="dn">19일차</span><label class="done"><input type="checkbox" id="d19"> 완료</label></div>
+<blockquote lang="en"><p>Watch! Stand firm in the faith! Be courageous! Be strong!</p><cite>1 Corinthians 16:13</cite></blockquote>
+<p class="ko">깨어 있으라. 믿음에 굳게 서라. 용감하라. 강건하라.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">예상 못 한 질문에 시간을 벌며 답하기</p><p class="ms" lang="en">That&#x27;s a good question. Let me think for a second.</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=1+Corinthians+16%3A13+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=answering+unexpected+questions+in+English">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=1+Corinthians+16%3A13&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-20"><div class="dh"><span class="dn">20일차</span><label class="done"><input type="checkbox" id="d20"> 완료</label></div>
+<blockquote lang="en"><p>Let the words of my mouth and the meditation of my heart be acceptable in your sight, Yahweh, my rock, and my redeemer.</p><cite>Psalm 19:14</cite></blockquote>
+<p class="ko">내 입의 말과 마음의 묵상이 주님께 기쁨이 되기를 바랍니다.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">감사 기도 세 문장을 영어로 말하기</p><p class="ms" lang="en">Thank you, Lord, for ___.</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Psalm+19%3A14+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=how+to+pray+in+English+simple+prayer">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Psalm+19%3A14&amp;version=WEB">본문 확인</a></p></li>
+<li class="day" id="day-21"><div class="dh"><span class="dn">21일차</span><label class="done"><input type="checkbox" id="d21"> 완료</label></div>
+<blockquote lang="en"><p>being confident of this very thing, that he who began a good work in you will complete it until the day of Jesus Christ.</p><cite>Philippians 1:6</cite></blockquote>
+<p class="ko">너희 안에서 선한 일을 시작하신 분이 끝까지 이루실 것을 확신한다.</p>
+<div class="mis"><p class="ml">오늘의 말하기</p><p class="mt">3분 발표를 녹음하고 1일차 녹음과 비교하기</p><p class="ms" lang="en">Three weeks ago, I was afraid to speak. Now I ___.</p></div>
+<p class="lk"><a href="https://www.youtube.com/results?search_query=Philippians+1%3A6+audio+Bible+English">말씀 듣기</a><a href="https://www.youtube.com/results?search_query=English+shadowing+practice+intermediate">연습 영상 찾기</a><a href="https://www.biblegateway.com/passage/?search=Philippians+1%3A6&amp;version=WEB">본문 확인</a></p></li>
+</ol></section>
+<style>
+.foot{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:16px;max-width:60em}
+.foot p{margin:0 0 6px}
+</style>
+<footer class="foot">
+<p>영어 본문은 World English Bible(퍼블릭 도메인)입니다. 한국어 줄은 뜻을 풀어 쓴 것이며 공인 번역이 아닙니다. 본문 확인 링크에서 원문을 볼 수 있습니다.</p>
+<p>말씀 듣기와 연습 영상 찾기는 YouTube 검색 결과로 연결됩니다. 마음에 드는 영상을 골라 쓰세요.</p>
+<p>완료 표시는 이 브라우저에만 저장됩니다.</p>
+</footer>
+</main>
+<script>
+(function(){var K="brave21",boxes=[].slice.call(document.querySelectorAll('.done input')),s={};
+try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+function draw(){var n=0;boxes.forEach(function(b){b.closest('.day').classList.toggle('ok',b.checked);if(b.checked)n++});
+document.getElementById('count').textContent=n+" / 21일";document.getElementById('fill').style.width=(n/21*100)+"%"}
+function save(){boxes.forEach(function(b){s[b.id]=b.checked});try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
+boxes.forEach(function(b){b.checked=!!s[b.id];b.addEventListener('change',function(){save();draw()})});
+document.getElementById('reset').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});save();draw()});draw()})();
+</script>
+</body>
+</html>
